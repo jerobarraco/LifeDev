@@ -19,9 +19,9 @@ class JUTILS_API UCodeCurveLib: public UBlueprintFunctionLibrary {
 	GENERATED_BODY()
 public:
 	UFUNCTION(BlueprintCallable)
-	static UCodeCurveLib* Instance(); // TODO ! This ain't no working. fix.
+	static UCodeCurveLib* Instance(); // TODO ! This ain't working. fix.
 	
-	// cant bind a const not static : lame :(
+	// can't bind a const not static  :(
 
 	/// basics
 	
