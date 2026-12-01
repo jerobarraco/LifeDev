@@ -14,7 +14,7 @@
 #include "StoryTypes.h"
 #include "JUtils/Misc/JUtilsMisc.h"
 
-DEFINE_LOG_CATEGORY_STATIC(LogStory, Log, Log);
+DEFINE_LOG_CATEGORY_STATIC(LogStory, Log, All);
 
 void UStory::Init() { }
 

@@ -13,7 +13,7 @@
 
 #include "Story.h"
 
-DEFINE_LOG_CATEGORY_STATIC(LogStoryStep, Log, Log);
+DEFINE_LOG_CATEGORY_STATIC(LogStoryStep, Log, All);
 
 AStep::AStep():Super() {
 	PrimaryActorTick.bCanEverTick = false;
