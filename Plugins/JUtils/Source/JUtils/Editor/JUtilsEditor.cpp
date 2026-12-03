@@ -9,7 +9,7 @@
 #include "Kismet2/DebuggerCommands.h"
 #endif
 
-bool UJUtilsEditor::AddOutlinerSection(const FString& Class, const FString& Section,
+bool UJUtilsEditor::AddDetailsSection(const FString& Class, const FString& Section,
 	const TArray<FString>& Categories) {
 #if !WITH_EDITOR
 	return false;

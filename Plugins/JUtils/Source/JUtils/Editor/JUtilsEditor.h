@@ -15,9 +15,10 @@ class JUTILS_API UJUtilsEditor: public UBlueprintFunctionLibrary {
 	GENERATED_BODY()
 	
 public:
-	// adds a section to the outliner properties. calling this multiple times will add the categories
+	// adds a section to the details panel. calling this multiple times will add the categories.
+	// It adds a button on the details panel to filter by a section.
 	UFUNCTION(BlueprintCallable, BlueprintPure=false, meta=(AutoCreateRefTerm="Class,Section, Categories"))
-	static bool AddOutlinerSection(const FString& Class, const FString& Section, const TArray<FString>& Categories);
+	static bool AddDetailsSection(const FString& Class, const FString& Section, const TArray<FString>& Categories);
 	UFUNCTION(BlueprintCallable, BlueprintPure=false, meta=(AutoCreateRefTerm="Class,Section, Categories"))
 	static bool PlayInEditor();
 

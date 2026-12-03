@@ -10,7 +10,7 @@ IMPLEMENT_MODULE(FStoryModule, Story)
 
 void FStoryModule::StartupModule() {
 	IModuleInterface::StartupModule();
-	UJUtilsEditor::AddOutlinerSection("Step", "Step", {"Step", "SetUp"});
+	UJUtilsEditor::AddDetailsSection("Step", "Step", {"Step", "SetUp"});
 }
 
 void FStoryModule::ShutdownModule() {

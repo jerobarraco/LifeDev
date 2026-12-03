@@ -11,7 +11,7 @@ IMPLEMENT_MODULE(FInteractModule, Interact)
 void FInteractModule::StartupModule() {
 	IModuleInterface::StartupModule();
 
-	UJUtilsEditor::AddOutlinerSection("Interact", "Interact", {
+	UJUtilsEditor::AddDetailsSection("Interact", "Interact", {
 	"Interact", "SetUp", "Hint"});
 }
 

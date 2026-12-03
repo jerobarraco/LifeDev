@@ -31,7 +31,7 @@ DECLARE_DYNAMIC_DELEGATE_TwoParams(FJEVSetVarId, const double, Id, const double,
 //		pick(a,b,c,d) : random from a list or NAN
 //		a,b,c,d[e : chooses element index e from list (a,b,c,d)
 // !a: not a
-// a&b a|b a$b: and or (returns the value) xor (returns 0,1)
+// a&b a|b a$b: and, or (returns the value), xor (returns 0,1)
 //		a>b & c | d : ternary if: a>b?c:d (you can have any expression instead of A>B, <=0 is false, >0 is true) 
 // a<b a>b a=b: < > = (returns 1: true, 0: false)
 // {XXX} obtains the (double) value for a variable named "XXX" is up to the client to bind to GetVar and provide that value
