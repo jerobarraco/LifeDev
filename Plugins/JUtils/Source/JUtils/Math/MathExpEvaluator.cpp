@@ -13,9 +13,9 @@
 
 #define LOCTEXT_NAMESPACE "JMathExpEvaluator"
 
-// TODO cleanup names
-DEFINE_LOG_CATEGORY_STATIC(LogJEvalExp, Log, Log)
+DEFINE_LOG_CATEGORY_STATIC(LogJEvalExp, Log, All)
 
+// TODO cleanup names
 namespace ExpressionParser {
 	const TCHAR* const FSaturate::Moniker = TEXT("sat");
 	const TCHAR* const FAbsolute::Moniker = TEXT("abs");

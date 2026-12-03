@@ -65,6 +65,25 @@ bool UEval::DoesSupportWorldType(const EWorldType::Type WorldType) const {
 	return WorldType == EWorldType::Game || WorldType == EWorldType::PIE || WorldType == EWorldType::Editor;
 }
 
+double UEval::GetVar(const FName Name) {
+	const bool IsBound = OnGetVar.IsBound();
+	UE_CLOG(!IsBound, LogTemp, Warning, TEXT("%hs, OnGetVar not bound!"), __func__);
+	// just forward
+	return LIKELY(IsBound) ? OnGetVar.Execute(Name) : 0; // this is more optimal. log is removed on shipping
+}
+
+void UEval::SetVar(const FString& Name, const double Val) { // just forward
+	const bool IsBound = OnSetVar.IsBound(); 
+	UE_CLOG(!IsBound, LogTemp, Warning, TEXT("%hs, OnSetVar not bound!"), __func__);
+	if (LIKELY(IsBound)) OnSetVar.Execute(Name, Val);
+}
+
+void UEval::SetVarId(const double NameID, const double Val) const { // just forward
+	const bool IsBound = OnSetVarId.IsBound(); 
+	UE_CLOG(!IsBound, LogTemp, Warning, TEXT("%hs, OnSetVarId not bound!"), __func__);
+	if (LIKELY(IsBound)) OnSetVarId.Execute(NameID, Val);
+}
+
 bool UEval::Eval(const FString& Exp, double& Res, const bool IsEmptySuccess) const {
 	if (UNLIKELY(Exp.TrimStartAndEnd().IsEmpty())) {
 		Res = IsEmptySuccess ? 1 : 0;

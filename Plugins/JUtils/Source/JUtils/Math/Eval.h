@@ -59,7 +59,6 @@ public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
-	virtual bool DoesSupportWorldType(EWorldType::Type WorldType) const override;
 	void Init() {}; // by gamemode
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Config, Category=EvalMath)
@@ -73,6 +72,8 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintPure=false)
 	bool Eval(const FString& Exp, double& Res, const bool IsEmptySuccess = true) const;
 
+	// these can't be blueprintAssignable since they aren't multicast. can't use multicast with retval.
+	
 	// called when a variable is needed. be sure to hook to this.
 	UPROPERTY(BlueprintReadWrite, Category=EvalMath)
 	FJEVGetVar OnGetVar;
@@ -82,28 +83,16 @@ public:
 	UPROPERTY(BlueprintReadWrite, Category=EvalMath)
 	FJEVSetVarId OnSetVarId;
 
+protected:
+	virtual bool DoesSupportWorldType(EWorldType::Type WorldType) const override;
+
 private:
 	UFUNCTION()
-	double GetVar(const FName Name) {
-		const bool IsBound = OnGetVar.IsBound();
-		UE_CLOG(!IsBound, LogTemp, Warning, TEXT("%hs, OnGetVar not bound!"), __func__);
-		// just forward
-		return LIKELY(IsBound) ? OnGetVar.Execute(Name) : 0; // this is more optimal. log is removed on shipping
-	}
-
+	double GetVar(const FName Name);
 	UFUNCTION()
-	void SetVar(const FString& Name, const double Val) { // just forward
-		const bool IsBound = OnSetVar.IsBound(); 
-		UE_CLOG(!IsBound, LogTemp, Warning, TEXT("%hs, OnSetVar not bound!"), __func__);
-		if (LIKELY(IsBound)) OnSetVar.Execute(Name, Val);
-	}
-	
+	void SetVar(const FString& Name, const double Val);
 	UFUNCTION()
-	void SetVarId(const double NameID, const double Val) const { // just forward
-		const bool IsBound = OnSetVarId.IsBound(); 
-		UE_CLOG(!IsBound, LogTemp, Warning, TEXT("%hs, OnSetVarId not bound!"), __func__);
-		if (LIKELY(IsBound)) OnSetVarId.Execute(NameID, Val);
-	}
+	void SetVarId(const double NameID, const double Val) const;
 
 	TSharedPtr<FMathExpEvaluator, ESPMode::NotThreadSafe> Evaluator = nullptr;
 };
