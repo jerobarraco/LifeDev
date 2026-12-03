@@ -101,12 +101,14 @@ protected:
 // I just realized that unreal contains a TOctTree. i recommend you using that if you can.
 // though i think it's not available on bps.
 UCLASS(Blueprintable, BlueprintType, ClassGroup=(JUtils), meta=(BlueprintSpawnableComponent))
-class JUTILS_API AOctTree: public AInfo { // an actor because of hunch
+class JUTILS_API AOctTree: public AInfo { 
 	GENERATED_BODY()
 
+// an actor because it might be easier to handle
 public:
 	AOctTree();
 
+	// Adds an actor to the octree structure
 	UFUNCTION(BlueprintCallable)
 	void Add(AActor* const Actor);
 	void operator+=(AActor* const Actor) {Add(Actor);} // because i can
@@ -130,6 +132,7 @@ public:
 	// warning. will rebuild the tree
 	UFUNCTION(BlueprintCallable)
 	void SetBox(const FBox& InBox);
+	// Sets the max limit of actors
 	UFUNCTION(BlueprintCallable)
 	void SetActorsMax(const int32 InActorsMax);
 	UFUNCTION(BlueprintCallable)

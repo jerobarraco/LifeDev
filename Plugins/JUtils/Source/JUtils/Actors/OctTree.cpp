@@ -5,7 +5,7 @@
 
 #include "Pool.h"
 
-DEFINE_LOG_CATEGORY_STATIC(LogJOctTree, Log, Log);
+DEFINE_LOG_CATEGORY_STATIC(LogJOctTree, Log, All);
 
 // im pulling the algo out of my ... hat. so it's surely not optimized to the max, and also my own copyright.
 
@@ -21,7 +21,8 @@ bool AOTNode::Add(AActor* const Actor) {
 	// does not check for isvalid. that is checked by the tree. little, bit of ... optimization.
 	// the tree is justifying its existence...
 	// clog rulz, ok.
-	UE_LOG(LogJOctTree, Verbose, TEXT("%hs: %s a=%s"), __func__, *GetNameSafe(this), *GetNameSafe(Actor));
+	UE_LOG(LogJOctTree, Verbose, TEXT("%hs: %s a=%s"), __func__, 
+		*GetNameSafe(this), *GetNameSafe(Actor));
 	if (!IsValid(Actor)) return false;
 
 	const bool Inside = IsInside(Actor);
@@ -656,4 +657,3 @@ bool AOctTree::TryExtend(AActor* const Actor) {
 	return false;
 }
 
-// that's it?
