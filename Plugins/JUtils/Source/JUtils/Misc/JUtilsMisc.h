@@ -71,7 +71,7 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	static UWorld* GetEditorWorld();
-	
+
 	UFUNCTION(BlueprintCallable)
 	static UWorld* GetPIEWorld(const int32 Num = 0);
 

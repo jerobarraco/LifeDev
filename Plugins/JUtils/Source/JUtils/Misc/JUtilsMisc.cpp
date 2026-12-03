@@ -212,6 +212,8 @@ bool UJUtilsMisc::ObjectLabel(const UObject* const Object, FString& OLabel) {
 	if (UNLIKELY(!IsValid(Object))) return false;
 
 	const UClass* const Class = Object->GetClass();
+	if (UNLIKELY(!Class)) return false;
+
 	Class->GetName(OLabel);
 	// if (Cast<UBlueprint>(Class->ClassGeneratedBy)) // classGeneratedBy doesn't exist on runtime
 		// OLabel.RemoveFromEnd(TEXT("_C"), ESearchCase::CaseSensitive);
