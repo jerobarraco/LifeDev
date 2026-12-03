@@ -90,6 +90,12 @@ public:
 	// returns true when two strings are similar, ignoring case and whitespace.
 	UFUNCTION(BlueprintCallable)
 	static bool StringLooseEquals(const FString& A, const FString& B);
+	UFUNCTION(BlueprintCallable, meta=(WorldContext="O"))
+	static void SetShaderBatchMode(const UObject* const O, const EShaderBatchMode Mode);
+	UFUNCTION(BlueprintCallable, meta=(WorldContext="O", AutoCreateRefTerm="Name"))
+	static void SetCVar(const FString& Name, const int32 Val) {SetCVarChar(*Name, Val);};
+	// faster than setcvar. can't be BPCallable since TCHAR*
+	static void SetCVarChar(const TCHAR* const Name, const int32 Val);
 #pragma region levels
 	UFUNCTION(BlueprintCallable, meta=(WorldContext="O"))
 	static bool ToggleDataLayer(const UObject* const O, const UDataLayerAsset* const DataLayer, const bool Enabled = true);
@@ -132,6 +138,7 @@ public:
 	UFUNCTION(BlueprintCallable, meta=(WorldContext="O"))
 	static bool LevelUnloadPtr(const UObject* const O, ULevelStreaming* const Level, const bool Block = false);
 #pragma endregion
+
 #pragma region objects
 	// returns the Classname. without the _C for bps.
 	// returns the "default" actor label for an actor. Not the REAL actor label (that does not exist on runtime builds)
@@ -150,8 +157,8 @@ public:
 	// Get the default object from the class. Optionally creating it if it's not there yet.
 	UFUNCTION(BlueprintCallable, BlueprintPure=false)
 	static UObject* GetMutableDefault(const TSubclassOf<UObject>& Class, const bool CreateIfNeeded=true);
-
 #pragma endregion
+
 #pragma region tables
 	UFUNCTION(BlueprintCallable)
 	static UDataTable* LoadCSVTable(const FString& BasePath, const FString& Name,
@@ -182,13 +189,6 @@ public:
 		return true;
 	}
 #pragma endregion
-
-	UFUNCTION(BlueprintCallable, meta=(WorldContext="O"))
-	static void SetShaderBatchMode(const UObject* const O, const EShaderBatchMode Mode);
-	UFUNCTION(BlueprintCallable, meta=(WorldContext="O", AutoCreateRefTerm="Name"))
-	static void SetCVar(const FString& Name, const int32 Val) {SetCVarChar(*Name, Val);};
-	// faster than setcvar
-	static void SetCVarChar(const TCHAR* const Name, const int32 Val);
 	
 	// shuffles an array in place.
 	// has to be inlined or the compiler won't find the definition
@@ -197,8 +197,9 @@ public:
 		const int32 ArraySize = Array.Num();
 		for (int32 i = ArraySize - 1; LIKELY(i >= 0); --i) {
 			const int32 RandomIndex = FMath::RandRange(0, i);
-			if (LIKELY(i!=RandomIndex))
-				Array.Swap(i, RandomIndex);
+			if (UNLIKELY(i==RandomIndex)) continue;
+
+			Array.Swap(i, RandomIndex);
 		}
 	};
 
