@@ -140,13 +140,13 @@ public:
 
 	// iterate through actors
 	// returns true when break
-	UFUNCTION(BlueprintCallable)
-	void Iterate(const FJOTIterator& Iterator); // if i make it const. then ue makes it pure. :(
+	UFUNCTION(BlueprintCallable, BlueprintPure=false)
+	void Iterate(const FJOTIterator& Iterator) const;
 
 	// iterate through actors
 	// returns true when break
-	UFUNCTION(BlueprintCallable)
-	void IterateIn(const FJOTIterator& Iterator, const FBox& Box);
+	UFUNCTION(BlueprintCallable, BlueprintPure=false)
+	void IterateIn(const FJOTIterator& Iterator, const FBox& Box) const;
 
 	// will rebuild the tree. slower than 1 update. but faster if many objects moved.
 	// no need to pack. it will be optimal.

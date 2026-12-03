@@ -471,7 +471,7 @@ void AOctTree::Pack() {
 	RootNode->Pack();
 }
 
-void AOctTree::Iterate(const FJOTIterator& Iterator) {
+void AOctTree::Iterate(const FJOTIterator& Iterator) const {
 	if (UNLIKELY(!RootNode)) {
 		UE_LOG(LogJOctTree, Warning, TEXT("%hs, could not get the root"), __func__);
 		return;
@@ -480,7 +480,7 @@ void AOctTree::Iterate(const FJOTIterator& Iterator) {
 	RootNode->Iterate(Iterator);
 }
 
-void AOctTree::IterateIn(const FJOTIterator& Iterator, const FBox& Box) {
+void AOctTree::IterateIn(const FJOTIterator& Iterator, const FBox& Box) const {
 	if (UNLIKELY(!RootNode)) {
 		UE_LOG(LogJOctTree, Warning, TEXT("%hs, could not get the root"), __func__);
 		return;
