@@ -19,7 +19,8 @@
 		{
 			"Name": "Inventory",
 			"Type": "RuntimeAndProgram",
-			"LoadingPhase": "PostEngineInit"
+			"LoadingPhase": "PostEngineInit", 
+			"PlatformAllowList": [ "Win64", "Linux", "Android" ]
 		}
 	],
 	"Plugins": [{

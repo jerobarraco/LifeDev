@@ -19,7 +19,8 @@
 		{
 			"Name": "Sounds",
 			"Type": "RuntimeAndProgram",
-			"LoadingPhase": "Default"
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [ "Win64", "Linux", "Android" ]
 		}
 	],
 	"Plugins": []

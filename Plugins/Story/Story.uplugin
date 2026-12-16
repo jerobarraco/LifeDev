@@ -19,7 +19,8 @@
 		{
 			"Name": "Story",
 			"Type": "RuntimeAndProgram",
-			"LoadingPhase": "Default"
+			"LoadingPhase": "Default", 
+			"PlatformAllowList": [ "Win64", "Linux", "Android" ]
 		}
 	],
 	"Plugins": [
