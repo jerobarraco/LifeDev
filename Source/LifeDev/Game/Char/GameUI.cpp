@@ -78,7 +78,8 @@ void UGameUI::LearnHide(const FName& Id) {
 		TeachBG->SetVisibility(ESlateVisibility::Hidden); // controlled by animation
 }
 
-void UGameUI::ShowStatus(const bool Enabled) const {
+void UGameUI::ShowStatus(const bool Enabled) { 
+	// can't be const, otherwise the OnStart bind will trigger a warning since "this" is const and stepstart is not
 	if (LIKELY(GStatus)) GStatus->SetVisibility(Enabled ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 	UFlags* const Flags = UFlags::Instance(this);
 	UStory* const Story = UStory::Instance(this);

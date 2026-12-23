@@ -39,7 +39,7 @@ public:
 	UFUNCTION(BlueprintNativeEvent, meta=(ForceAsFunction))
 	void SetPointerShow(const bool Vis);
 
-	void ShowStatus(const bool Enabled) const;
+	void ShowStatus(const bool Enabled);
 
 protected:
 	UFUNCTION()
